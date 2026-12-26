@@ -1,0 +1,140 @@
+:root {
+    --bg: #efe9fb;
+    --panel: #fff;
+    --ink: #241545;
+    --edge: #b9a6e3;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #100920;
+        --panel: #22163d;
+        --ink: #f6efff;
+        --edge: #45316f
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #100920;
+    --panel: #22163d;
+    --ink: #f6efff;
+    --edge: #45316f
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0
+}
+
+html {
+    height: 100%;
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 500 16px/1.5 Figtree, system-ui, sans-serif;
+    user-select: none;
+    -webkit-user-select: none
+}
+
+#stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 600px;
+    background: #170c2e;
+    border-radius: 14px;
+    overflow: hidden
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain
+}
+
+#menu {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 14px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(23, 12, 46, .84);
+    color: #f6efff;
+    overflow: auto
+}
+
+#menu[hidden],
+#home[hidden] {
+    display: none
+}
+
+h1 {
+    font: 700 clamp(26px, 7vw, 44px)/1.2 Unbounded, system-ui, sans-serif;
+    color: #ffb547
+}
+
+p {
+    white-space: pre-line;
+    max-width: 34ch
+}
+
+button {
+    font: 700 16px Figtree, system-ui, sans-serif;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+    min-height: 48px;
+    padding: 0 6px;
+    touch-action: none;
+    -webkit-touch-callout: none
+}
+
+button:focus-visible {
+    outline: 3px solid #ffb547
+}
+
+button:active {
+    transform: translateY(2px)
+}
+
+#menu button {
+    min-width: 200px;
+    background: #ffb547;
+    border-color: #ffb547;
+    color: #241545
+}
+
+#menu #home {
+    background: transparent;
+    color: #f6efff
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) .8fr;
+    gap: 6px;
+    width: 100%;
+    max-width: 600px
+}
